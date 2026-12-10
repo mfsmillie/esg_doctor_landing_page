@@ -8,6 +8,8 @@ export default function ConsultationForm() {
     last_name: '',
     email: '',
     phone: '',
+    city: '',
+    country: '',
     preferred_contact: '',
     message: '',
   });
@@ -16,6 +18,11 @@ export default function ConsultationForm() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
+    if (!formData.city.trim() || !formData.country.trim()) {
+      setStatus('error');
+      setErrorMsg('Please enter your city and country.');
+      return;
+    }
     setStatus('submitting');
     setErrorMsg('');
 
@@ -25,6 +32,8 @@ export default function ConsultationForm() {
         full_name: `${formData.first_name} ${formData.last_name}`.trim(),
         email: formData.email,
         phone: formData.phone || null,
+        city: formData.city.trim(),
+        country: formData.country.trim(),
         message: formData.message
           ? `Preferred contact: ${formData.preferred_contact || 'Not specified'}\n\n${formData.message}`
           : formData.preferred_contact
@@ -37,7 +46,7 @@ export default function ConsultationForm() {
       setErrorMsg('Something went wrong. Please try again or call us directly.');
     } else {
       setStatus('success');
-      setFormData({ first_name: '', last_name: '', email: '', phone: '', preferred_contact: '', message: '' });
+      setFormData({ first_name: '', last_name: '', email: '', phone: '', city: '', country: '', preferred_contact: '', message: '' });
     }
   }
 
@@ -155,6 +164,26 @@ export default function ConsultationForm() {
                   className="w-full rounded-lg border border-gray-200 px-4 py-3 text-brand-gray focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-colors"
                   placeholder="+1 (555) 123-4567"
                 />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-4">
+                {(['city', 'country'] as const).map((field) => (
+                  <div key={field}>
+                    <label htmlFor={field} className="block text-sm font-semibold text-brand-gray mb-1.5">
+                      {field === 'city' ? 'City *' : 'Country *'}
+                    </label>
+                    <input
+                      id={field}
+                      type="text"
+                      required
+                      autoComplete={field === 'city' ? 'address-level2' : 'country-name'}
+                      value={formData[field]}
+                      onChange={(e) => setFormData({ ...formData, [field]: e.target.value })}
+                      className="w-full rounded-lg border border-gray-200 px-4 py-3 text-brand-gray focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-colors"
+                      placeholder={field === 'city' ? 'City' : 'Country'}
+                    />
+                  </div>
+                ))}
               </div>
 
               <div>
