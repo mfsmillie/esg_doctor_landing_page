@@ -2,8 +2,9 @@
 
 ## Product intent & audience
 
-- Website includes a "request a consultation" flow (likely a healthcare/practice site, given "care team" wording).
-- Consultation form data is persisted to the project's database (consultation requests table); no email/notification delivery is configured yet — requests must be reviewed in the DB.
+- Healthcare/surgical site (Nitinote Surgical) with a "request a consultation" flow; consultation form data persisted to the project's database.
+- Practices have personalization pages; the physician's email is entered during setup and should receive consultation request notifications.
+- Emails go to the physician as primary recipient, with mfsmillie@gmail.com and info@nitinotesurgical.com as BCC copies.
 
 ## Brand personality & voice
 
@@ -11,16 +12,18 @@
 
 ## Visual design & UX direction
 
-- Form validation should reject blank or whitespace-only inputs for required fields (City, Country added as required).
+- Form validation should reject blank or whitespace-only inputs for required fields (City, Country required).
+- Email recipients must not be changeable by visitors via the form; privacy notice should explain who receives submitted info.
 
 ## Decisions, constraints & rationale
 
-- Added required City and Country fields to the consultation form; values saved with each request.
-- Existing saved requests left unchanged when the form schema changed.
-- Stack: Vite + React (JSX), Tailwind CSS, lucide-react icons; avoid installing extra UI/icon packages unless necessary (per `.bolt/prompt`).
+- Planned: keep DB persistence as the reliable record, add email delivery (physician + hidden BCC to mfsmillie@gmail.com and info@nitinotesurgical.com), replies route to the requester.
+- Requirements: prevent duplicate submissions/emails, spam protection, handle delivery failures (store request even if email fails, track for retry), flag invalid/missing physician emails without discarding requests.
+- Stack: Vite + React (JSX), Tailwind CSS, lucide-react icons; avoid extra UI/icon packages unless necessary (per `.bolt/prompt`).
 
 ## Open questions & assumptions
 
-- Assumed the site is healthcare-related ("care team" reference) — confirm.
-- Automatic email or notification on new consultation requests is not configured; user may want this next.
-- Exact database/backend mechanism for saving requests not yet detailed in memory.
+- Location of the personalization page / where the physician email is saved — not found in current project; connection must be identified.
+- Sending email address and whether an email delivery service already exists — unconfirmed.
+- Authorization for BCC recipients to receive full consultation details, including possible health information — needs confirmation.
+- No email/notification delivery currently configured; this is the next implementation step.
